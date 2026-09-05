@@ -59,6 +59,11 @@ export function getSourcePanelId(sourceName: string): string {
 // #5957) — the full-variant news catalog is the reference set the audit counts.
 export const FULL_FEEDS: Record<string, Feed[]> = {
   politics: [
+    { name: 'WION World', url: rss('https://www.wionews.com/feeds/rss/world.xml') },
+    { name: 'NDTV World', url: rss('https://feeds.feedburner.com/ndtvnews-world-news') },
+    { name: 'Times of India', url: rss('https://timesofindia.indiatimes.com/rssfeedstopstories.cms') },
+    { name: 'The Hindu', url: rss('https://www.thehindu.com/news/national/feeder/default.rss') },
+    { name: 'DD News', url: rss('https://ddnews.gov.in/en/feed/') },
     { name: 'BBC World', url: rss('https://feeds.bbci.co.uk/news/world/rss.xml') },
     { name: 'Guardian World', url: rss('https://www.theguardian.com/world/rss') },
     { name: 'AP News', url: rss('https://news.google.com/rss/search?q=site:apnews.com&hl=en-US&gl=US&ceid=US:en') },

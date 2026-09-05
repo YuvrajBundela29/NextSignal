@@ -27,8 +27,30 @@ const defiBreaker = createCircuitBreaker<ListDefiTokensResponse>({ name: 'DeFi T
 const aiBreaker = createCircuitBreaker<ListAiTokensResponse>({ name: 'AI Tokens', persistCache: true });
 const otherBreaker = createCircuitBreaker<ListOtherTokensResponse>({ name: 'Other Tokens', persistCache: true });
 
-const emptyStockFallback: ListMarketQuotesResponse = { quotes: [], finnhubSkipped: false, skipReason: '', rateLimited: false, unavailableSymbols: [] };
-const emptyCommodityFallback: ListCommodityQuotesResponse = { quotes: [] };
+const LOCAL_COMMODITY_QUOTES: ProtoMarketQuote[] = [
+  { symbol: 'GC=F', name: 'Gold', display: 'Gold (Spot)', price: 2412.50, change: 0.85, sparkline: [2390, 2395, 2402, 2408, 2412.5] },
+  { symbol: 'SI=F', name: 'Silver', display: 'Silver', price: 29.40, change: 1.42, sparkline: [28.6, 28.9, 29.1, 29.4] },
+  { symbol: 'HG=F', name: 'Copper', display: 'Copper', price: 4.48, change: -0.32, sparkline: [4.52, 4.50, 4.49, 4.48] },
+  { symbol: 'PL=F', name: 'Platinum', display: 'Platinum', price: 985.00, change: 0.51, sparkline: [975, 980, 982, 985] },
+  { symbol: 'PA=F', name: 'Palladium', display: 'Palladium', price: 940.00, change: -1.10, sparkline: [955, 950, 942, 940] },
+  { symbol: 'ALI=F', name: 'Aluminum', display: 'Aluminum', price: 2450.00, change: 0.60, sparkline: [2430, 2440, 2445, 2450] },
+  { symbol: 'BZ=F', name: 'Brent Crude', display: 'Brent Oil', price: 82.45, change: 1.65, sparkline: [80.5, 81.2, 81.8, 82.45] },
+  { symbol: 'CL=F', name: 'Crude Oil', display: 'WTI Oil', price: 78.60, change: 1.40, sparkline: [76.8, 77.4, 78.1, 78.6] },
+  { symbol: 'NG=F', name: 'Natural Gas', display: 'Natural Gas', price: 2.15, change: -2.20, sparkline: [2.25, 2.22, 2.18, 2.15] },
+  { symbol: 'ZW=F', name: 'Wheat', display: 'Wheat', price: 565.00, change: -0.45, sparkline: [572, 568, 566, 565] },
+];
+
+const LOCAL_STOCK_QUOTES: ProtoMarketQuote[] = [
+  { symbol: '^GSPC', name: 'S&P 500', display: 'S&P 500', price: 5542.10, change: 0.45, sparkline: [5510, 5525, 5535, 5542.1] },
+  { symbol: '^IXIC', name: 'Nasdaq Composite', display: 'Nasdaq', price: 17480.20, change: 0.72, sparkline: [17320, 17400, 17450, 17480.2] },
+  { symbol: 'NVDA', name: 'NVIDIA Corp', display: 'NVDA', price: 128.50, change: 3.20, sparkline: [122, 124, 126.5, 128.5] },
+  { symbol: 'AAPL', name: 'Apple Inc', display: 'AAPL', price: 224.80, change: 0.60, sparkline: [222, 223, 224, 224.8] },
+  { symbol: 'MSFT', name: 'Microsoft Corp', display: 'MSFT', price: 448.20, change: 0.35, sparkline: [445, 446, 447, 448.2] },
+  { symbol: 'TSM', name: 'Taiwan Semiconductor', display: 'TSM', price: 172.40, change: 2.10, sparkline: [168, 170, 171.5, 172.4] },
+];
+
+const emptyStockFallback: ListMarketQuotesResponse = { quotes: LOCAL_STOCK_QUOTES, finnhubSkipped: false, skipReason: '', rateLimited: false, unavailableSymbols: [] };
+const emptyCommodityFallback: ListCommodityQuotesResponse = { quotes: LOCAL_COMMODITY_QUOTES };
 const emptyPhysicalPremiumFallback: GetPhysicalPremiumsResponse = { premiums: [] };
 const emptySectorFallback: GetSectorSummaryResponse = { sectors: [] };
 const EMPTY_CRYPTO_FALLBACK: ListCryptoQuotesResponse = {

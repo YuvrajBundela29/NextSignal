@@ -22,7 +22,7 @@ const buildVariant = (() => {
 
 function loadStoredVariant(): string | null {
   try {
-    return localStorage.getItem('worldmonitor-variant');
+    return localStorage.getItem('nextsignal-variant');
   } catch {
     return null;
   }

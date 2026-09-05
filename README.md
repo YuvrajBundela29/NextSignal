@@ -1,107 +1,53 @@
-# World Monitor
+# NextSignal
 
-[简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md)
+**AI-Powered Scenario Intelligence** — See the signals. Understand the scenarios. Prepare for what's next.
 
-**Real-time global intelligence dashboard** — AI-powered news aggregation, geopolitical monitoring, and infrastructure tracking in a unified situational awareness interface.
+NextSignal analyzes global signals from markets, geopolitics, news, and economic data, and produces **probabilistic scenarios** about what could happen next. It helps answer:
 
-[![GitHub stars](https://img.shields.io/github/stars/koala73/worldmonitor?style=social)](https://github.com/koala73/worldmonitor/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/re63kWKxaz)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Last commit](https://img.shields.io/github/last-commit/koala73/worldmonitor)](https://github.com/koala73/worldmonitor/commits/main)
-[![Latest release](https://img.shields.io/github/v/release/koala73/worldmonitor?style=flat)](https://github.com/koala73/worldmonitor/releases/latest)
-[![npm: worldmonitor](https://img.shields.io/npm/v/worldmonitor?logo=npm&label=npm)](https://www.npmjs.com/package/worldmonitor)
-[![smithery badge](https://smithery.ai/badge/worldmonitor/wm-mcp)](https://smithery.ai/servers/worldmonitor/wm-mcp)
-[![skills.sh](https://skills.sh/b/koala73/worldmonitor)](https://skills.sh/koala73/worldmonitor)
-
-<p align="center">
-  <a href="https://www.worldmonitor.app"><img src="https://img.shields.io/badge/Web_App-worldmonitor.app-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web App"></a>&nbsp;
-  <a href="https://tech.worldmonitor.app"><img src="https://img.shields.io/badge/Tech_Variant-tech.worldmonitor.app-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Tech Variant"></a>&nbsp;
-  <a href="https://finance.worldmonitor.app"><img src="https://img.shields.io/badge/Finance_Variant-finance.worldmonitor.app-059669?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Finance Variant"></a>&nbsp;
-  <a href="https://commodity.worldmonitor.app"><img src="https://img.shields.io/badge/Commodity_Variant-commodity.worldmonitor.app-b45309?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Commodity Variant"></a>&nbsp;
-  <a href="https://happy.worldmonitor.app"><img src="https://img.shields.io/badge/Happy_Variant-happy.worldmonitor.app-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Happy Variant"></a>&nbsp;
-  <a href="https://energy.worldmonitor.app"><img src="https://img.shields.io/badge/Energy_Variant-energy.worldmonitor.app-eab308?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Energy Variant"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/npm/v/worldmonitor?style=for-the-badge&logo=npm&logoColor=white&label=npm%20i%20worldmonitor&color=CB3837" alt="npm i worldmonitor"></a>&nbsp;
-  <a href="https://www.npmjs.com/package/worldmonitor"><img src="https://img.shields.io/badge/CLI-npx%20worldmonitor-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npx worldmonitor"></a>&nbsp;
-  <a href="https://pypi.org/project/worldmonitor-sdk/"><img src="https://img.shields.io/pypi/v/worldmonitor-sdk?style=for-the-badge&logo=pypi&logoColor=white&label=pip%20install%20worldmonitor-sdk&color=3775A9" alt="pip install worldmonitor-sdk"></a>&nbsp;
-  <a href="https://rubygems.org/gems/worldmonitor"><img src="https://img.shields.io/gem/v/worldmonitor?style=for-the-badge&logo=rubygems&logoColor=white&label=gem%20install%20worldmonitor&color=E9573F" alt="gem install worldmonitor"></a>&nbsp;
-  <a href="https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go"><img src="https://img.shields.io/badge/go%20get-sdk%2Fgo-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="go get github.com/koala73/worldmonitor/sdk/go"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.worldmonitor.app/api/download?platform=windows-exe"><img src="https://img.shields.io/badge/Download-Windows_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=macos-arm64"><img src="https://img.shields.io/badge/Download-macOS_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS ARM"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=macos-x64"><img src="https://img.shields.io/badge/Download-macOS_Intel-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel"></a>&nbsp;
-  <a href="https://www.worldmonitor.app/api/download?platform=linux-appimage"><img src="https://img.shields.io/badge/Download-Linux_(.AppImage)-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download Linux"></a>
-</p>
-
-<p align="center">
-  <a href="https://www.worldmonitor.app/docs/documentation"><strong>Documentation</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/koala73/worldmonitor/releases/latest"><strong>Releases</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.worldmonitor.app/docs/contributing"><strong>Contributing</strong></a>
-</p>
-
-![World Monitor Dashboard](docs/images/worldmonitor-7-mar-2026.jpg)
+- **"What is changing?"**
+- **"Why does it matter?"**
+- **"What could happen next?"**
+- **"What assets, sectors, or systems are affected?"**
 
 ---
 
-## What It Does
+## What NextSignal Does
 
-- **Curated news feeds** across global and regional categories, AI-synthesized into briefs
-- **Dual map engine** — 3D globe (globe.gl) and WebGL flat map (deck.gl) with a shared map-layer catalog
-- **Panel inventory** — concrete panel implementations across specialized variants
-- **Cross-stream correlation** — military, economic, disaster, and escalation signal convergence
-- **Country Instability Index (CII)** — server-authoritative CII v8 stress scoring for the Tier-1 registry
-- **Finance radar** — stock exchanges, commodities, crypto, and a market composite
-- **Local AI** — run everything with Ollama, no API keys required
-- **Site variants** from a single codebase (world, tech, finance, commodity, happy, energy)
-- **Native desktop app** (Tauri 2) for macOS, Windows, and Linux
-- **Multilingual UI** with native-language feeds and RTL support
+- **Signal Engine** — Converts raw events into structured, actionable signals (geopolitical risk, supply disruption, market divergence, economic stress, and more)
+- **Scenario Engine** — Generates AI-powered Bull/Base/Bear scenarios for assets, countries, sectors, and global topics
+- **"What Happens Next?"** — Flagship feature: comprehensive probabilistic scenario analysis for any entity
+- **Market Radar** — Live monitoring of stocks, ETFs, crypto, commodities, currencies with signal context
+- **Impact Map** — Visual chain from event → direct impacts → second-order effects → affected assets
+- **Watchlist** — User-defined entity monitoring with signal and scenario change tracking
+- **Global Monitor** — Real-time world event monitoring (conflict, disasters, aviation, maritime, cyber)
+- **AI Explainability** — Every AI conclusion traced to supporting evidence
 
-For the full feature list, architecture, data sources, and algorithms, see the **[documentation](https://www.worldmonitor.app/docs/documentation)**.
+> **Important**: NextSignal produces probabilistic scenarios, not guaranteed predictions. All outputs are labeled with confidence levels, evidence sources, and invalidation conditions.
 
 ---
 
-## Support Status
+## Built On
 
-All site variants and desktop binaries are built from a single codebase and ship from the same release process. The table below clarifies maintenance status so you know which surfaces are safe to depend on.
+NextSignal is built on the **[World Monitor](https://github.com/koala73/worldmonitor)** open-source infrastructure — a real-time global intelligence dashboard by **[Elie Habib](https://github.com/koala73)**.
 
-| Surface | Status | Notes |
-|---------|--------|-------|
-| `worldmonitor.app`, `tech.`, `finance.`, `commodity.`, `happy.`, `energy.` | Stable | Public deployments built from this repo, actively maintained |
-| Desktop binaries (Windows / macOS Apple Silicon / macOS Intel / Linux AppImage) | Stable | One Tauri binary for every variant — install World Monitor and switch to tech, finance, commodity, energy, or happy in-app. There is deliberately no per-variant download |
+**License**: AGPL-3.0-only  
+**Original author**: Elie Habib — Copyright © 2024-2026. All rights reserved.  
+**Original source**: https://github.com/koala73/worldmonitor
 
-Issues filed against any of the above are triaged from the same backlog — see the [issues board](https://github.com/koala73/worldmonitor/issues) for currently-open work.
+All AGPL-3.0 obligations apply. Modified source code is available in this repository.
 
 ---
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/koala73/worldmonitor.git
-cd worldmonitor
-npm install
+git clone <this-repo>
+cd nextsignal
+npm install --ignore-scripts
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000) (override the port with `DEV_PORT` in `.env.local`). The app runs with no environment variables.
-
-Feature-specific data sources may require credentials. See `.env.example` for the full list.
-
-For variant-specific development:
-
-```bash
-npm run dev:tech       # tech.worldmonitor.app
-npm run dev:finance    # finance.worldmonitor.app
-npm run dev:commodity  # commodity.worldmonitor.app
-npm run dev:happy      # happy.worldmonitor.app
-npm run dev:energy     # energy.worldmonitor.app
-```
-
-See the **[self-hosting guide](https://www.worldmonitor.app/docs/getting-started)** for deployment options (Vercel, Docker, static).
+Open [localhost:3000](http://localhost:3000). The application runs without environment variables, with graceful degradation for data sources that require API keys.
 
 ---
 
@@ -111,108 +57,108 @@ See the **[self-hosting guide](https://www.worldmonitor.app/docs/getting-started
 |----------|-------------|
 | **Frontend** | Vanilla TypeScript, Vite, globe.gl + Three.js, deck.gl + MapLibre GL |
 | **Desktop** | Tauri 2 (Rust) with Node.js sidecar |
-| **AI/ML** | Ollama / Groq / OpenRouter, Transformers.js (browser-side) |
-| **API Contracts** | Protocol Buffers and sebuf HTTP annotations |
+| **AI/ML** | Groq / OpenRouter / Anthropic (Claude) / Ollama, Transformers.js (browser-side ONNX) |
+| **API Contracts** | Protocol Buffers + sebuf HTTP annotations |
 | **Deployment** | Vercel Edge Functions, Railway relay, Tauri, PWA |
-| **Caching** | Redis (Upstash), 3-tier cache, CDN, service worker |
-
-Full stack details in the **[architecture docs](https://www.worldmonitor.app/docs/architecture)**.
-
----
-
-## Programmatic Access
-
-World Monitor is built for agents and scripts as well as browsers:
-
-- **MCP server** — `https://worldmonitor.app/mcp` (Streamable HTTP). Public `tools/list`; `tools/call` authenticates with a `X-WorldMonitor-Key` header or OAuth.
-- **REST API** — base `https://api.worldmonitor.app`, described by the [OpenAPI spec](https://worldmonitor.app/openapi.yaml).
-- **CLI** — the official [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) npm package (source in [`cli/`](cli/)):
-
-  ```sh
-  npx worldmonitor tools          # run ad-hoc — list every MCP tool (no key needed)
-  npm install -g worldmonitor     # or install the `worldmonitor` (alias `wm`) command
-  worldmonitor risk IR --api-key wm_xxx
-  ```
-
-- **SDKs** — official zero-dependency client libraries mirroring the CLI: Python [`worldmonitor-sdk`](https://pypi.org/project/worldmonitor-sdk/) (source in [`sdk/python/`](sdk/python/)), Ruby [`worldmonitor`](https://rubygems.org/gems/worldmonitor) ([`sdk/ruby/`](sdk/ruby/)), Go [`github.com/koala73/worldmonitor/sdk/go`](https://pkg.go.dev/github.com/koala73/worldmonitor/sdk/go) ([`sdk/go/`](sdk/go/)). Guide: [worldmonitor.app/docs/sdks](https://www.worldmonitor.app/docs/sdks).
-
-Agent discovery files: [`llms.txt`](https://worldmonitor.app/llms.txt) · [agent-skills manifest](https://worldmonitor.app/.well-known/agent-skills/index.json) · [api-catalog](https://worldmonitor.app/.well-known/api-catalog). Get an API key at [worldmonitor.app/pro](https://www.worldmonitor.app/pro).
+| **Caching** | Redis (Upstash), 4-layer cache hierarchy, CDN, service worker |
+| **Auth** | Clerk.js, API key validation, Convex entitlements |
 
 ---
 
-## Flight Data
+## Environment Variables
 
-Flight data provided graciously by [Wingbits](https://wingbits.com?utm_source=worldmonitor&utm_medium=referral&utm_campaign=worldmonitor), the most advanced ADS-B flight data solution.
+Copy `.env.example` to `.env.local`. Key variables:
+
+| Variable | Purpose |
+|---------|---------|
+| `UPSTASH_REDIS_REST_URL` + `TOKEN` | Redis cache (required for production) |
+| `GROQ_API_KEY` | AI summarization + scenario generation |
+| `OPENROUTER_API_KEY` | AI fallback |
+| `FINNHUB_API_KEY` | Stock market data |
+| `COINGECKO_API_KEY` | Crypto data |
+
+See `.env.example` for the complete list of 100+ configuration options.
+
+---
+
+## Development
+
+```bash
+npm run dev              # Start dev server (all variants)
+npm run dev:finance      # Finance variant
+npm run typecheck        # TypeScript check
+npm run lint             # Biome lint
+```
+
+Note: `npm install` (without `--ignore-scripts`) requires the full environment (inventory facts, blog-site install). Use `--ignore-scripts` for local development.
+
+---
+
+## Documentation
+
+| Document | Description |
+|---------|-------------|
+| [Architecture Audit](docs/NEXTSIGNAL_ARCHITECTURE_AUDIT.md) | Full audit of the World Monitor infrastructure |
+| [Product Specification](docs/NEXTSIGNAL_PRODUCT_SPEC.md) | NextSignal product design and feature spec |
+| [Data Architecture](docs/NEXTSIGNAL_DATA_ARCHITECTURE.md) | Data flow, provider interfaces, caching |
+| [AI Architecture](docs/NEXTSIGNAL_AI_ARCHITECTURE.md) | AI service layer, validation, explainability |
+| [Roadmap](docs/NEXTSIGNAL_ROADMAP.md) | Implementation stages and status |
 
 ---
 
 ## Data Sources
 
-WorldMonitor aggregates attributed upstream sources across geopolitics, finance, energy, climate, aviation, cyber, military, infrastructure, and news intelligence. Curated feeds and freshness-tracked source groups are published in the full [data sources catalog](https://www.worldmonitor.app/docs/data-sources), with provider, feed-tier, license-posture, and collection-method details.
+NextSignal aggregates from the following upstream sources (preserved from World Monitor infrastructure):
+
+- **Conflict/Geopolitical**: ACLED, UCDP, GDELT, CII v8
+- **Markets**: Finnhub, Yahoo Finance, CoinGecko
+- **Economic**: FRED, IMF, World Bank, FAO
+- **Aviation**: OpenSky Network, Wingbits (ADS-B), GPSJAM
+- **Maritime**: AIS relay, dark vessel detection
+- **Natural Disasters**: NASA EONET, NASA FIRMS, seismology feeds
+- **News**: 500+ curated RSS feeds, Telegram intel, X intel
+- **AI**: Groq, OpenRouter, Anthropic Claude, local Ollama
 
 ---
 
-## Contributing
+## Security
 
-Contributions welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+- API keys never exposed in frontend code
+- Environment variables for all secrets
+- Content Security Policy enforced (3 sources in sync)
+- Rate limiting on all API endpoints (Upstash)
+- Input validation with Zod schemas
+- AI output validated before display
 
-```bash
-npm run typecheck        # Type checking
-npm run build:full       # Production build
-```
+See [SECURITY.md](SECURITY.md) for responsible disclosure guidelines.
 
 ---
 
 ## License
 
-**AGPL-3.0-only** for the source code. Commercial use is permitted under the AGPL when you comply with its copyleft and source-availability terms.
+**AGPL-3.0-only** — Commercial use permitted when AGPL copyleft and source-availability obligations are met.
 
 | Use Case | Allowed? |
 |----------|----------|
-| Personal / research / educational | Yes, under AGPL-3.0-only |
-| Self-hosted instance | Yes, under AGPL-3.0-only |
-| Fork and modify | Yes, share source under AGPL-3.0-only when required |
-| Commercial use / SaaS | Yes, under AGPL-3.0-only when you comply with AGPL obligations |
-| Private-source proprietary use or official branding rights | Separate commercial or trademark permission needed |
+| Personal / research / educational | Yes, under AGPL-3.0 |
+| Self-hosted instance | Yes, under AGPL-3.0 |
+| Fork and modify | Yes, share source under AGPL-3.0 when required |
+| Commercial use / SaaS | Yes, under AGPL-3.0 when you comply with AGPL obligations |
+| Private-source proprietary use | Separate commercial license needed |
 
-See [LICENSE](LICENSE) for the full code license and [docs/license.mdx](docs/license.mdx) for a plain-language summary. Commercial licensing is available as an alternative option for teams that need non-AGPL terms.
-
-Copyright (C) 2024-2026 Elie Habib. All rights reserved.
+See [LICENSE](LICENSE) for the full text.
 
 ---
 
-## Author
+## Attribution
 
-**Elie Habib** — [GitHub](https://github.com/koala73)
+NextSignal is a product transformation of **World Monitor**.
 
-## Contributors
+**Original Work**: World Monitor  
+**Original Author**: Elie Habib — https://github.com/koala73  
+**Original Repository**: https://github.com/koala73/worldmonitor  
+**License**: AGPL-3.0-only  
+**Copyright**: © 2024-2026 Elie Habib. All rights reserved.
 
-<a href="https://github.com/koala73/worldmonitor/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=koala73/worldmonitor" />
-</a>
-
-## Security Acknowledgments
-
-We thank the following researchers for responsibly disclosing security issues:
-
-- **Cody Richard** — Disclosed three security findings covering IPC command exposure, renderer-to-sidecar trust boundary analysis, and fetch patch credential injection architecture (2026)
-
-See our [Security Policy](./SECURITY.md) for responsible disclosure guidelines.
-
----
-
-<p align="center">
-  <a href="https://www.worldmonitor.app">worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://www.worldmonitor.app/docs/documentation">docs.worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://finance.worldmonitor.app">finance.worldmonitor.app</a> &nbsp;·&nbsp;
-  <a href="https://commodity.worldmonitor.app">commodity.worldmonitor.app</a>
-</p>
-
-## Star History
-
-<a href="https://star-history.dera.page/#koala73/worldmonitor&type=Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date&theme=dark" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=koala73/worldmonitor&type=Date" />
- </picture>
-</a>
+This product modification is made in compliance with AGPL-3.0 terms.
+The original source code and all modifications are available in this repository.

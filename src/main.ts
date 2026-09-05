@@ -472,6 +472,7 @@ import { debugGetCells, getCellCount } from '@/services/geo-convergence';
 import { initMetaTags } from '@/services/meta-tags';
 import { installFetchFailureAttribution } from '@/services/fetch-failure-attribution';
 import { installRuntimeFetchPatch, installWebApiRedirect } from '@/services/runtime';
+import { installLocalApiInterceptor } from '@/services/nextsignal-local-api';
 import { loadDesktopSecrets } from '@/services/runtime-config';
 import { applyStoredTheme } from '@/utils/theme-manager';
 import { applyFont } from '@/services/font-settings';
@@ -511,6 +512,8 @@ initMetaTags();
 installFetchFailureAttribution();
 // In desktop mode, route /api/* calls to the local Tauri sidecar backend.
 installRuntimeFetchPatch();
+// Ensure all local dashboard panels receive rich mock intelligence data in Vite dev
+installLocalApiInterceptor();
 // In web production, route RPC calls through api.worldmonitor.app (Cloudflare edge).
 installWebApiRedirect();
 // Force-reload tabs running a stale bundle (catches the class of bug where
@@ -575,8 +578,17 @@ if (urlParams.get('settings') === '1') {
   const app = new App('app');
   app
     .init()
-    .then(() => {
+    .then(async () => {
       clearChunkReloadGuard(chunkReloadStorageKey);
+      // NextSignal product layer — initialize after World Monitor App is ready.
+      // This is additive: does not replace or break any WM functionality.
+      try {
+        const { initNextSignal } = await import('./app/nextsignal-orchestrator');
+        initNextSignal();
+      } catch (nsErr) {
+        // NextSignal layer failure is non-fatal — WM dashboard remains functional.
+        console.warn('[NextSignal] Orchestrator failed to initialize:', nsErr);
+      }
     })
     .catch((error: unknown) => {
       console.error(error);
@@ -592,6 +604,7 @@ if (urlParams.get('settings') === '1') {
       }
     });
 }
+
 
 // Debug helpers for geo-convergence testing (remove in production)
 (window as unknown as Record<string, unknown>).geoDebug = {

@@ -3310,7 +3310,7 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     panel.setAttribute('aria-hidden', 'true');
 
     const shell = this.el('div', 'country-deep-dive-shell');
-    const close = this.el('button', 'panel-close', '×') as HTMLButtonElement;
+    const close = this.el('button', 'panel-close', '✕') as HTMLButtonElement;
     close.id = 'deep-dive-close';
     close.setAttribute('aria-label', t('common.close'));
 
@@ -3318,7 +3318,8 @@ export class CountryDeepDivePanel implements CountryBriefPanel {
     content.id = 'deep-dive-content';
     shell.append(close, content);
     panel.append(shell);
-    document.body.append(panel);
+    const mountTarget = document.getElementById('mapSection') || document.getElementById('main') || document.body;
+    mountTarget.append(panel);
     return panel;
   }
 

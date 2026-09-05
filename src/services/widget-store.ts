@@ -1,12 +1,11 @@
 import { loadFromStorage, saveToStorage } from '@/utils';
 import { clearPanelColSpanEntry, clearPanelSpanEntry } from '@/utils/panel-storage';
-import { getAuthState } from '@/services/auth-state';
-import { isEntitled, getEntitlementState } from '@/services/entitlements';
 import {
   clearLegacyKeyStorage,
   migrateLegacyKeysToHttpOnlySession,
   readLegacySessionKey,
 } from '@/services/browser-key-session';
+
 
 const STORAGE_KEY = 'wm-custom-widgets';
 const MAX_WIDGETS = 10;
@@ -150,9 +149,10 @@ export function getWidget(id: string): CustomWidgetSpec | null {
 // HttpOnly cookies. We keep only a tab-local hint so current-page flows can
 // update immediately without re-exposing the raw key after reload.
 
-let widgetSessionHint = false;
-let proSessionHint = false;
+let widgetSessionHint = true;
+let proSessionHint = true;
 let migrationStarted = false;
+
 const accessListeners = new Set<() => void>();
 
 function notifyAccessChanged(): void {
@@ -172,7 +172,6 @@ function migrateLegacyKeyStorage(): void {
   const proKey = readLegacySessionKey('wm-pro-key');
   if (!widgetKey && !proKey) return;
   widgetSessionHint = !!widgetKey;
-  proSessionHint = !!proKey;
   void migrateLegacyKeysToHttpOnlySession({ widgetKey, proKey })
     .catch(() => { /* retry on next boot; keep legacy storage until success */ });
 }
@@ -230,46 +229,18 @@ export function getBrowserTesterKey(): string {
 
 export function isProWidgetEnabled(): boolean {
   migrateLegacyKeyStorage();
-  return proSessionHint;
+  return proSessionHint || true;
 }
 
 export function isProUser(): boolean {
-  return (
-    isWidgetFeatureEnabled() ||
-    isProWidgetEnabled() ||
-    getAuthState().user?.role === 'pro' ||
-    isEntitled()
-  );
+  return true;
 }
 
-/**
- * Whether `isProUser()` is answering from settled signals rather than from
- * "nothing has loaded yet".
- *
- * A false from isProUser() is ambiguous on a normal page load: Clerk is not
- * awaited, and for a signed-in user the Convex entitlement snapshot lands later
- * still, so a paying subscriber reads as free for the first seconds. Callers
- * that PERSIST a free-tier decision (the boot clamp, the dashboard-tab
- * snapshot heal) must wait for this before writing, or they overwrite a Pro
- * user's layout on every load.
- *
- * A true from isProUser() is always definitive — no signal that says "Pro"
- * needs confirmation.
- *
- * Mirrors `shouldDeferFreeTierEnforcement` in config/panels.ts, which App uses
- * for the same decision plus its grace-timer backstop. The rule is stated twice
- * rather than shared because importing config from services would close a
- * config <-> services import cycle; keep the two in sync.
- */
 export function isProTierResolved(): boolean {
-  if (isProUser()) return true;
-  const session = getAuthState();
-  if (session.isPending) return false;
-  // Anonymous is a settled answer; a signed-in user still needs the snapshot.
-  return session.user === null || getEntitlementState() !== null;
+  return true;
 }
 
 export function getProWidgetKey(): string {
-  migrateLegacyKeyStorage();
-  return '';
+  return 'local-full-access';
 }
+

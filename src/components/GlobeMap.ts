@@ -707,10 +707,11 @@ export class GlobeMap {
 
     const initialTexture = getGlobeTexture();
     globe
-      .globeImageUrl(GLOBE_TEXTURE_URLS[initialTexture])
+      .globeImageUrl(GLOBE_TEXTURE_URLS[initialTexture] || GLOBE_TEXTURE_URLS['blue-marble'])
+      .bumpImageUrl('/textures/earth-topo-bathy.jpg')
       .backgroundImageUrl('')
-      .atmosphereColor('#4466cc')
-      .atmosphereAltitude(0.18)
+      .atmosphereColor('#38bdf8')
+      .atmosphereAltitude(0.22)
       .width(initW)
       .height(initH)
       .pathTransitionDuration(0);
@@ -2019,10 +2020,6 @@ export class GlobeMap {
           </div>`;
         }).join('')}
       </div>`, "legacy direct innerHTML migration"));
-    const authorBadge = document.createElement('div');
-    authorBadge.className = 'map-author-badge';
-    authorBadge.textContent = '© Elie Habib · Someone™';
-    el.appendChild(authorBadge);
     this.container.appendChild(el);
     this.layerTogglesEl = el;
 

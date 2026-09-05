@@ -1,5 +1,5 @@
 export type GlobeRenderScale = 'auto' | '1' | '1.5' | '2' | '3';
-export type GlobeTexture = 'topographic' | 'blue-marble';
+export type GlobeTexture = 'blue-marble' | 'earth-day' | 'topographic';
 
 const STORAGE_KEY = 'wm-globe-render-scale';
 const EVENT_NAME = 'wm-globe-render-scale-changed';
@@ -75,21 +75,23 @@ export function resolvePerformanceProfile(scale: GlobeRenderScale): GlobePerform
 }
 
 export const GLOBE_TEXTURE_OPTIONS: { value: GlobeTexture; label: string }[] = [
-  { value: 'topographic', label: 'Topographic' },
-  { value: 'blue-marble', label: 'Blue Marble (NASA)' },
+  { value: 'blue-marble', label: 'Google Earth / Satellite (NASA Blue Marble)' },
+  { value: 'earth-day', label: 'Daylight Satellite (HD)' },
+  { value: 'topographic', label: 'Topographic Bathymetry' },
 ];
 
 export const GLOBE_TEXTURE_URLS: Record<GlobeTexture, string> = {
-  'topographic': '/textures/earth-topo-bathy.jpg',
   'blue-marble': '/textures/earth-blue-marble.jpg',
+  'earth-day': '/textures/earth-day.jpg',
+  'topographic': '/textures/earth-topo-bathy.jpg',
 };
 
 export function getGlobeTexture(): GlobeTexture {
   try {
     const raw = localStorage.getItem(TEXTURE_STORAGE_KEY);
-    if (raw === 'topographic' || raw === 'blue-marble') return raw;
+    if (raw === 'blue-marble' || raw === 'earth-day' || raw === 'topographic') return raw;
   } catch { /* ignore */ }
-  return 'topographic';
+  return 'blue-marble';
 }
 
 export function setGlobeTexture(texture: GlobeTexture): void {
