@@ -19,7 +19,8 @@ target/
 # Common local artifacts
 .DS_Store
 
-# Exclude backend serverless API endpoints and server handlers from Vercel static deployment
+# Exclude backend serverless API endpoints, server handlers, and edge middleware from Vercel static deployment
 api/
 server/
+middleware.ts
 
