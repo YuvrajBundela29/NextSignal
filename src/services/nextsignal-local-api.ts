@@ -398,7 +398,7 @@ export function installLocalApiInterceptor(): void {
     const rawUrl = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 
     // Only intercept /api/ routes
-    const isApiCall = rawUrl.startsWith('/api/') || rawUrl.includes('localhost:3000/api/') || rawUrl.includes('127.0.0.1:3000/api/') || rawUrl.includes('localhost:4173/api/') || rawUrl.includes('127.0.0.1:4173/api/');
+    const isApiCall = rawUrl.startsWith('/api/') || rawUrl.includes('/api/');
 
     if (!isApiCall) {
       return originalFetch(input, init);
